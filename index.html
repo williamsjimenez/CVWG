@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dr. Williams Gilberto Jiménez-García - Perfil Académico</title>
+    <style>
+        @media print {
+            body { margin: 0; }
+            .no-print { display: none; }
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: white;
+            padding: 0;
+            min-height: 100vh;
+            line-height: 1.4;
+        }
+
+        .export-btn {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: #1e3a8a;
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 600;
+            z-index: 1000;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+        }
+
+        .export-btn:hover {
+            background: #1e40af;
+        }
+
+        .infografia {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #1e3a8a 0%, #3b82f6 100%);
+            color: white;
+            padding: 40px;
+            text-align: center;
+            position: relative;
+        }
+
+        .header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><pattern id="grid" width="10" height="10" patternUnits="userSpaceOnUse"><path d="M 10 0 L 0 0 0 10" fill="none" stroke="rgba(255,255,255,0.1)" stroke-width="1"/></pattern></defs><rect width="100" height="100" fill="url(%23grid)"/></svg>');
+            opacity: 0.5;
+        }
+
+        .header-content {
+            position: relative;
+            z-index: 1;
+        }
+
+        .nombre {
+            font-size: 2.5em;
+            font-weight: 700;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+        }
+
+        .titulo-principal {
+            font-size: 1.2em;
+            font-weight: 300;
+            margin-bottom: 15px;
+            opacity: 0.9;
+        }
+
+        .grado {
+            font-size: 1.1em;
+            background: rgba(255,255,255,0.2);
+            padding: 8px 20px;
+            border-radius: 25px;
+            display: inline-block;
+            backdrop-filter: blur(10px);
+        }
+
+        .contenido {
+            padding: 40px;
+        }
+
+        .seccion {
+            margin-bottom: 40px;
+            page-break-inside: avoid;
+        }
+
+        .seccion-titulo {
+            font-size: 1.5em;
+            color: #1e3a8a;
+            font-weight: 600;
+            margin-bottom: 25px;
+            padding-bottom: 10px;
+            border-bottom: 3px solid #1e3a8a;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .icono {
+            width: 40px;
+            height: 40px;
+            background: #1e3a8a;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 18px;
+            flex-shrink: 0;
+        }
+
+        .grid {
+            display: grid;
+            gap: 25px;
+        }
+
+        .grid-2 {
+            grid-template-columns: 1fr 1fr;
+        }
+
+        .grid-3-columnas {
+            grid-template-columns: 1fr 1fr 1fr;
+        }
+
+        .tarjeta {
+            background: #f8fafc;
+            border-radius: 8px;
+            padding: 25px;
+            border-left: 4px solid #1e3a8a;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            position: relative;
+            page-break-inside: avoid;
+        }
+
+        .tarjeta:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+        }
+
+        .tarjeta-titulo {
+            font-weight: 600;
+            color: #1e40af;
+            margin-bottom: 15px;
+            font-size: 1.1em;
+        }
+
+        .tarjeta-contenido {
+            color: #4b5563;
+            line-height: 1.6;
+        }
+
+        .grado-academico-compacto {
+            background: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%);
+            border-radius: 10px;
+            padding: 15px;
+            text-align: center;
+            border-left: 4px solid #10b981;
+            page-break-inside: avoid;
+        }
+
+        .grado-nivel-compacto {
+            font-weight: 600;
+            color: #047857;
+            font-size: 1em;
+            margin-bottom: 5px;
+        }
+
+        .grado-institucion-compacto {
+            color: #374151;
+            font-weight: 500;
+            font-size: 0.9em;
+            margin-bottom: 3px;
+        }
+
+        .grado-año-compacto {
+            color: #6b7280;
+            font-size: 0.8em;
+        }
+
+        .experiencia-item {
+            border-bottom: 1px solid #e5e7eb;
+            padding-bottom: 15px;
+            margin-bottom: 15px;
+            page-break-inside: avoid;
+        }
+
+        .experiencia-item:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+        }
+
+        .experiencia-cargo {
+            font-weight: 600;
+            color: #1f2937;
+            margin-bottom: 5px;
+        }
+
+        .experiencia-institucion {
+            color: #1e3a8a;
+            font-weight: 500;
+            margin-bottom: 3px;
+        }
+
+        .experiencia-periodo {
+            color: #6b7280;
+            font-size: 0.9em;
+            margin-bottom: 8px;
+        }
+
+        .experiencia-descripcion {
+            color: #4b5563;
+            font-size: 0.95em;
+            line-height: 1.5;
+        }
+
+        .publicacion {
+            background: white;
+            border: 1px solid #e5e7eb;
+            border-radius: 8px;
+            padding: 15px;
+            margin-bottom: 10px;
+            transition: all 0.3s ease;
+            page-break-inside: avoid;
+        }
+
+        .publicacion:hover {
+            border-color: #1e3a8a;
+            box-shadow: 0 2px 8px rgba(30, 58, 138, 0.1);
+        }
+
+        .publicacion-titulo {
+            font-weight: 600;
+            color: #1f2937;
+            margin-bottom: 5px;
+            font-size: 0.95em;
+        }
+
+        .publicacion-revista {
+            color: #1e3a8a;
+            font-weight: 500;
+            font-size: 0.9em;
+        }
+
+        .contacto {
+            background: linear-gradient(135deg, #1e3a8a 0%, #3730a3 100%);
+            color: white;
+            padding: 30px;
+            margin: -40px;
+            margin-top: 40px;
+            text-align: center;
+        }
+
+        .contacto-item {
+            display: inline-block;
+            margin: 0 20px;
+            padding: 10px;
+        }
+
+        @media (max-width: 768px) {
+            .grid-2, .grid-3-columnas {
+                grid-template-columns: 1fr;
+            }
+            .nombre {
+                font-size: 2em;
+            }
+            .contenido {
+                padding: 20px;
+            }
+            .header {
+                padding: 30px 20px;
+            }
+        }
+
+        @media print {
+            .export-btn {
+                display: none;
+            }
+            .infografia {
+                box-shadow: none;
+                border-radius: 0;
+            }
+            body {
+                padding: 0;
+            }
+            .tarjeta:hover {
+                transform: none;
+                box-shadow: none;
+            }
+            .publicacion:hover {
+                border-color: #e5e7eb;
+                box-shadow: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <button class="export-btn no-print" onclick="window.print()">📄 Exportar a PDF</button>
+    
+    <div class="infografia">
+        <div class="header">
+            <div class="header-content">
+                <h1 class="nombre">Dr. Williams Gilberto Jiménez-García</h1>
+                <p class="titulo-principal">Investigador en Criminología, Crimen Organizado, Seguridad Ciudadana y Seguridad Global</p>
+                <div class="grado">Doctor en Ciencias Humanas y Sociales</div>
+            </div>
+        </div>
+
+        <div class="contenido">
+            <div class="seccion">
+                <h2 class="seccion-titulo">
+                    <div class="icono">🎓</div>
+                    Formación Académica
+                </h2>
+                <div class="grid grid-3-columnas">
+                    <div class="grado-academico-compacto">
+                        <div class="grado-nivel-compacto">Doctor en Ciencias Humanas y Sociales</div>
+                        <div class="grado-institucion-compacto">Universidad Nacional de Colombia</div>
+                        <div class="grado-año-compacto">2018</div>
+                    </div>
+                    <div class="grado-academico-compacto">
+                        <div class="grado-nivel-compacto">Magíster en Hábitat</div>
+                        <div class="grado-institucion-compacto">Universidad Nacional de Colombia</div>
+                        <div class="grado-año-compacto">2014</div>
+                    </div>
+                    <div class="grado-academico-compacto">
+                        <div class="grado-nivel-compacto">Administrador Ambiental</div>
+                        <div class="grado-institucion-compacto">Universidad Tecnológica de Pereira</div>
+                        <div class="grado-año-compacto">2008</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="seccion">
+                <h2 class="seccion-titulo">
+                    <div class="icono">🔬</div>
+                    Experiencia en Investigación / Posdoctorados
+                </h2>
+                <div class="grid grid-2">
+                    <div class="tarjeta">
+                        <div class="tarjeta-titulo">Universidad de Los Andes, Colombia (2022-2024)</div>
+                        <div class="tarjeta-contenido">
+                            <strong>Proyecto:</strong> Pacificación del mercado de las drogas en ciudades de América Latina y Europa<br>
+                            <strong>Financiamiento:</strong> USD$ 44,000<br>
+                            <strong>Rol:</strong> Coordinador y líder de investigación
+                        </div>
+                    </div>
+                    <div class="tarjeta">
+                        <div class="tarjeta-titulo">Universität Heidelberg, Alemania (2021-2022)</div>
+                        <div class="tarjeta-contenido">
+                            <strong>Proyecto:</strong> Drug Market Pacification in Frankfurt<br>
+                            <strong>Financiamiento:</strong> USD$ 12,000<br>
+                            <strong>Rol:</strong> Coordinador y líder de investigación
+                        </div>
+                    </div>
+                    <div class="tarjeta">
+                        <div class="tarjeta-titulo">Universidad Tecnológica de Pereira, Colombia (2021-2022)</div>
+                        <div class="tarjeta-contenido">
+                            <strong>Proyecto:</strong> Marco analítico para la comprensión de instituciones informales de carácter ilegal<br>
+                            <strong>Financiamiento:</strong> USD$ 32,000<br>
+                            <strong>Rol:</strong> Coordinador y líder de investigación
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="seccion">
+                <h2 class="seccion-titulo">
+                    <div class="icono">💼</div>
+                    Experiencia Profesional
+                </h2>
+                <div class="grid grid-2">
+                    <div class="tarjeta">
+                        <div class="experiencia-item">
+                            <div class="experiencia-cargo">Asesor de Política Criminal</div>
+                            <div class="experiencia-institucion">Ministerio de Justicia y el Derecho de Colombia</div>
+                            <div class="experiencia-periodo">2024</div>
+                            <div class="experiencia-descripcion">Asesoramiento en política criminal nacional a través del observatorio de política criminal</div>
+                        </div>
+                        <div class="experiencia-item">
+                            <div class="experiencia-cargo">Asesor</div>
+                            <div class="experiencia-institucion">FUCOLDE - Ministerio de Justicia y el Derecho</div>
+                            <div class="experiencia-periodo">2023-2024</div>
+                            <div class="experiencia-descripcion">Asesoramiento en política criminal nacional</div>
+                        </div>
+                    </div>
+                    <div class="tarjeta">
+                        <div class="experiencia-item">
+                            <div class="experiencia-cargo">Coordinador de Investigación</div>
+                            <div class="experiencia-institucion">Observatorio de Convivencia y Seguridad Ciudadana de Pereira</div>
+                            <div class="experiencia-periodo">2017-2019</div>
+                            <div class="experiencia-descripcion">Producción de conocimiento especializado para la toma de decisiones en seguridad y convivencia</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="seccion">
+                <h2 class="seccion-titulo">
+                    <div class="icono">📊</div>
+                    Áreas de Especialización
+                </h2>
+                <div class="grid grid-3-columnas">
+                    <div class="tarjeta">
+                        <div class="tarjeta-titulo">Criminología Aplicada</div>
+                        <div class="tarjeta-contenido">
+                            • Análisis de mercados ilegales<br>
+                            • Narcotráfico y crimen organizado<br>
+                            • Violencia urbana y homicidios<br>
+                            • Seguridad ciudadana
+                        </div>
+                    </div>
+                    <div class="tarjeta">
+                        <div class="tarjeta-titulo">Metodología de Investigación</div>
+                        <div class="tarjeta-contenido">
+                            • Investigación cualitativa y cuantitativa<br>
+                            • Análisis espacial del crimen<br>
+                            • Estadística criminal<br>
+                            • Modelado predictivo
+                        </div>
+                    </div>
+                    <div class="tarjeta">
+                        <div class="tarjeta-titulo">Políticas Públicas</div>
+                        <div class="tarjeta-contenido">
+                            • Diseño de políticas de seguridad<br>
+                            • Evaluación de programas<br>
+                            • Consultoría gubernamental<br>
+                            • Observatorios de seguridad
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="seccion">
+                <h2 class="seccion-titulo">
+                    <div class="icono">📚</div>
+                    Publicaciones Recientes (2022-2024)
+                </h2>
+                <div class="grid grid-2">
+                    <div class="tarjeta">
+                        <div class="publicacion">
+                            <div class="publicacion-titulo">"¿Por qué hay mercados de cocaína más violentos que otros?"</div>
+                            <div class="publicacion-revista">Anuario de derecho, comercio internacional, seguridad y políticas públicas (2024)</div>
+                        </div>
+                        <div class="publicacion">
+                            <div class="publicacion-titulo">"Análisis de aplicabilidad del concepto multidimensional de eficacia colectiva"</div>
+                            <div class="publicacion-revista">Revista Científica General José María Córdova (2024)</div>
+                        </div>
+                        <div class="publicacion">
+                            <div class="publicacion-titulo">"Comprensión del homicidio en las ciudades capitales colombianas"</div>
+                            <div class="publicacion-revista">Latin American Research Review (2023)</div>
+                        </div>
+                    </div>
+                    <div class="tarjeta">
+                        <div class="publicacion">
+                            <div class="publicacion-titulo">"Violent Drug Markets: Relation between Homicide and Drug Trafficking"</div>
+                            <div class="publicacion-revista">Social Sciences (2023)</div>
+                        </div>
+                        <div class="publicacion">
+                            <div class="publicacion-titulo">"Problemas y contribuuciones de las ciencias sociales en el Siglo XXI"</div>
+                            <div class="publicacion-revista">Libro - Sello editorial UNAD (2022)</div>
+                        </div>
+                        <div class="publicacion">
+                            <div class="publicacion-titulo">"Gestión punitiva del delito, víctimas y reconciliación"</div>
+                            <div class="publicacion-revista">Libro - Sello editorial UNAD (2022)</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="contacto">
+            <h3 style="margin-bottom: 20px;">Contacto Académico</h3>
+            <div class="contacto-item">
+                📧 wgjimenezg@unal.edu.co
+            </div>
+            <div class="contacto-item">
+                📱 +57 323 206 0827
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Función para exportar a PDF
+        function exportToPDF() {
+            window.print();
+        }
+        
+        // También se puede usar con el botón
+        document.addEventListener('DOMContentLoaded', function() {
+            const exportBtn = document.querySelector('.export-btn');
+            if (exportBtn) {
+                exportBtn.addEventListener('click', exportToPDF);
+            }
+        });
+    </script>
+</body>
+</html>
